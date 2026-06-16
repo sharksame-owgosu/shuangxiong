@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>双雄 - 俯视角PVE</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <canvas id="gameCanvas"></canvas>
+    <div id="ui-overlay">
+        <!-- Start screen -->
+        <div id="start-screen">
+            <h1>双雄</h1>
+            <p class="hero-role">🎯 你：猎手（远程输出）　　🛡️ AI：铁壁（近战坦克）</p>
+            <button id="start-btn">开始游戏</button>
+            <div class="start-tips">
+                <p>WASD 移动 | 鼠标瞄准 | 左键攻击 | 右键火箭 | Shift 治疗力场</p>
+                <p>Esc 暂停 | R 重新开始</p>
+            </div>
+        </div>
+        <!-- Game HUD -->
+        <div id="hud" class="hidden">
+            <div class="hud-top">
+                <div id="wave-info">波次 1</div>
+                <div id="enemy-count">敌人: 0</div>
+            </div>
+            <div class="hud-bottom">
+                <div id="player-hp-bar" class="hp-bar-container">
+                    <div class="hp-label">你 (铁壁)</div>
+                    <div class="hp-fill"></div>
+                </div>
+                <div class="abilities">
+                    <div id="ability-q" class="ability-icon">Q</div>
+                    <div id="ability-e" class="ability-icon">E</div>
+                    <div id="ability-r" class="ability-icon">右键</div>
+                </div>
+            </div>
+            <div class="hud-companion">
+                <div id="companion-hp-bar" class="hp-bar-container small">
+                    <div class="hp-label">队友 (AI)</div>
+                    <div class="hp-fill"></div>
+                </div>
+            </div>
+            <div id="wave-announce" class="hidden"></div>
+            <div id="pause-overlay" class="hidden">
+                <h2>暂停</h2>
+                <p>按 Esc 继续</p>
+                <button id="pause-restart-btn">重新开始</button>
+            </div>
+            <div id="game-over" class="hidden">
+                <h2>游戏结束</h2>
+                <p id="final-wave"></p>
+                <button id="restart-btn">重新开始</button>
+            </div>
+        </div>
+    </div>
+    <script src="js/utils.js"></script>
+    <script src="js/input.js"></script>
+    <script src="js/entities.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/hud.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
